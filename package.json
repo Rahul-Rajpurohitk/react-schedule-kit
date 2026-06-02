@@ -1,0 +1,56 @@
+{
+  "name": "react-schedule-kit",
+  "version": "0.1.0",
+  "description": "Plug-and-play calendar / scheduling feature for React — schedule + agenda + today views, event composer, entity linking, streaks & stats, with a portable FastAPI backend.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rahul Rajpurohit",
+  "private": true,
+  "keywords": ["react", "calendar", "scheduling", "agenda", "events", "shadcn", "tailwind", "fastapi"],
+  "files": ["dist", "styles.css", "src/styles", "tailwind-preset.cjs", "backend", "README.md", "LICENSE"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./styles.css",
+    "./tailwind-preset": "./tailwind-preset.cjs"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-router-dom": ">=6",
+    "@tanstack/react-query": ">=5"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.1",
+    "@radix-ui/react-popover": "^1.1.1",
+    "@radix-ui/react-slot": "^1.1.0",
+    "axios": "^1.7.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.0",
+    "date-fns": "^3.6.0",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "tailwind-merge": "^2.4.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.51.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-router-dom": "^6.25.0",
+    "tsup": "^8.2.0",
+    "typescript": "^5.5.0"
+  }
+}

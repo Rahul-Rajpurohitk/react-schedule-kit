@@ -1,0 +1,30 @@
+/* react-schedule-kit design tokens (dark theme).
+   Import once, OR map these vars in your own theme. The components use Tailwind
+   utility classes (bg-card, text-muted-foreground, border-border, …) that read
+   these CSS variables via the bundled Tailwind preset (see tailwind-preset.cjs). */
+:root {
+  --background: 224 71% 4%;
+  --foreground: 213 31% 91%;
+  --card: 222 47% 7%;
+  --card-foreground: 213 31% 91%;
+  --popover: 224 71% 4%;
+  --popover-foreground: 213 31% 91%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 222 47% 11%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 223 47% 11%;
+  --muted-foreground: 215.4 16.3% 56.9%;
+  --accent: 216 34% 17%;
+  --accent-foreground: 213 31% 91%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 216 34% 17%;
+  --input: 216 34% 17%;
+  --ring: 224.3 76.3% 48%;
+  --radius: 0.625rem;
+  --surface-0: 224 71% 4%;
+  --surface-1: 222 47% 7%;
+  --surface-2: 220 43% 10%;
+  --surface-3: 218 40% 13%;
+}

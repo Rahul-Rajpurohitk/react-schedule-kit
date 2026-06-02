@@ -1,0 +1,277 @@
+/* react-schedule-kit design tokens (dark theme).
+   Import once, OR map these vars in your own theme. The components use Tailwind
+   utility classes (bg-card, text-muted-foreground, border-border, …) that read
+   these CSS variables via the bundled Tailwind preset (see tailwind-preset.cjs). */
+:root {
+  --background: 224 71% 4%;
+  --foreground: 213 31% 91%;
+  --card: 222 47% 7%;
+  --card-foreground: 213 31% 91%;
+  --popover: 224 71% 4%;
+  --popover-foreground: 213 31% 91%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 222 47% 11%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 223 47% 11%;
+  --muted-foreground: 215.4 16.3% 56.9%;
+  --accent: 216 34% 17%;
+  --accent-foreground: 213 31% 91%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 216 34% 17%;
+  --input: 216 34% 17%;
+  --ring: 224.3 76.3% 48%;
+  --radius: 0.625rem;
+  --surface-0: 224 71% 4%;
+  --surface-1: 222 47% 7%;
+  --surface-2: 220 43% 10%;
+  --surface-3: 218 40% 13%;
+}
+
+/* ── Schedule-X Dark Theme Overrides for JobAutoPilot ──────────────── */
+/* Deep integration with the dashboard's surface-layered dark theme   */
+
+/* Force our dark surface colors into Schedule-X */
+html:has(.is-shadcn) .is-dark {
+  --sx-color-surface: hsl(222 47% 7%);
+  --sx-color-surface-dim: hsl(224 71% 4%);
+  --sx-color-surface-container: hsl(220 43% 10%);
+  --sx-color-surface-container-low: hsl(222 47% 7%);
+  --sx-color-surface-container-high: hsl(218 40% 13%);
+  --sx-color-background: hsl(224 71% 4%);
+  --sx-color-on-background: hsl(213 31% 91%);
+  --sx-color-on-surface: hsl(213 31% 91%);
+  --sx-color-outline: hsl(216 34% 20%);
+  --sx-color-outline-variant: hsl(216 34% 15%);
+  --sx-color-primary: hsl(217.2 91.2% 59.8%);
+  --sx-color-on-primary: hsl(222.2 47.4% 11.2%);
+  --sx-color-primary-container: hsl(217.2 91.2% 59.8%);
+  --sx-color-on-primary-container: #fff;
+  --sx-border: 1px solid hsl(216 34% 17% / 0.5);
+  --sx-color-popup-border: hsl(216 34% 17% / 0.5);
+  --sx-internal-color-text: hsl(213 31% 91%);
+  --sx-internal-color-gray-ripple-background: hsl(218 40% 13%);
+  --sx-internal-color-light-gray: hsl(220 43% 10%);
+}
+
+/* Calendar wrapper — flush with our rounded container */
+.sx__calendar-wrapper.is-dark {
+  background: transparent !important;
+  border: none !important;
+  font-family: inherit;
+}
+
+/* Month grid cells — subtle borders */
+.is-dark .sx__month-grid-day {
+  border-color: hsl(216 34% 17% / 0.3) !important;
+}
+
+.is-dark .sx__month-grid-day:hover {
+  background: hsl(218 40% 13% / 0.5) !important;
+}
+
+/* Today highlight — primary glow */
+.is-dark .sx__month-grid-day--is-today {
+  background: hsl(217.2 91.2% 59.8% / 0.06) !important;
+}
+
+.is-dark .sx__month-grid-day--is-today .sx__month-grid-day__header-date {
+  color: hsl(217.2 91.2% 59.8%) !important;
+  font-weight: 700;
+}
+
+/* Day number styling */
+.is-dark .sx__month-grid-day__header-date {
+  color: hsl(213 31% 70%);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Weekend day numbers dimmer */
+.is-dark .sx__month-grid-day--is-weekend .sx__month-grid-day__header-date {
+  color: hsl(213 31% 45%);
+}
+
+/* Outside-month days */
+.is-dark .sx__month-grid-day--is-outside-month {
+  opacity: 0.3;
+}
+
+/* ── Event blocks — category glow effects ────────────────────────── */
+
+.is-dark .sx__month-grid-event,
+.is-dark .sx__week-grid__event,
+.is-dark .sx__month-agenda-event {
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  transition: all 0.15s ease;
+  border: none !important;
+}
+
+.is-dark .sx__month-grid-event:hover,
+.is-dark .sx__week-grid__event:hover,
+.is-dark .sx__month-agenda-event:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+
+/* Category-specific glow shadows */
+.is-dark .sx__event[data-calendar-id="discovery"],
+.is-dark [style*="--sx-color-calendar-container: #3b82f620"] .sx__month-grid-event {
+  box-shadow: 0 0 8px hsl(217 91% 60% / 0.15);
+}
+
+.is-dark .sx__event[data-calendar-id="scoring"] {
+  box-shadow: 0 0 8px hsl(263 70% 50% / 0.15);
+}
+
+.is-dark .sx__event[data-calendar-id="application"] {
+  box-shadow: 0 0 8px hsl(160 84% 39% / 0.15);
+}
+
+.is-dark .sx__event[data-calendar-id="outreach"] {
+  box-shadow: 0 0 8px hsl(38 92% 50% / 0.15);
+}
+
+.is-dark .sx__event[data-calendar-id="contact"] {
+  box-shadow: 0 0 8px hsl(192 91% 36% / 0.15);
+}
+
+/* ── Calendar header — refined nav ───────────────────────────────── */
+
+.is-dark .sx__calendar-header {
+  background: transparent !important;
+  border-bottom: 1px solid hsl(216 34% 17% / 0.3) !important;
+  padding: 8px 12px !important;
+}
+
+.is-dark .sx__range-heading {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: hsl(213 31% 91%) !important;
+  letter-spacing: -0.01em;
+}
+
+/* Nav chevrons */
+.is-dark .sx__chevron-wrapper {
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.is-dark .sx__chevron-wrapper:hover {
+  background: hsl(218 40% 13%) !important;
+}
+
+.is-dark .sx__chevron-wrapper svg {
+  color: hsl(213 31% 70%);
+}
+
+/* Today button */
+.is-dark .sx__today-button {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 4px 12px !important;
+  color: hsl(217.2 91.2% 59.8%) !important;
+  background: hsl(217.2 91.2% 59.8% / 0.08) !important;
+  border: 1px solid hsl(217.2 91.2% 59.8% / 0.15) !important;
+}
+
+.is-dark .sx__today-button:hover {
+  background: hsl(217.2 91.2% 59.8% / 0.15) !important;
+}
+
+/* View selector */
+.is-dark .sx__view-selection-label {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.is-dark .sx__view-selection-items {
+  border-radius: 8px !important;
+  background: hsl(222 47% 7%) !important;
+  border: 1px solid hsl(216 34% 17% / 0.5) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+.is-dark .sx__view-selection-item {
+  font-size: 12px !important;
+}
+
+.is-dark .sx__view-selection-item:hover {
+  background: hsl(218 40% 13%) !important;
+}
+
+/* ── Week/Day view refinements ───────────────────────────────────── */
+
+.is-dark .sx__week-grid__date-axis,
+.is-dark .sx__week-grid__time-axis {
+  font-size: 11px !important;
+  color: hsl(213 31% 50%) !important;
+}
+
+.is-dark .sx__time-grid-line {
+  border-color: hsl(216 34% 17% / 0.2) !important;
+}
+
+/* ── Event modal ─────────────────────────────────────────────────── */
+
+.is-dark .sx__event-modal {
+  background: hsl(222 47% 7%) !important;
+  border: 1px solid hsl(216 34% 17% / 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ── Scrollbar inside calendar ───────────────────────────────────── */
+
+.sx__calendar-wrapper ::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sx__calendar-wrapper ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sx__calendar-wrapper ::-webkit-scrollbar-thumb {
+  background: hsl(216 34% 25%);
+  border-radius: 2px;
+}
+
+/* ── Month agenda refinements ────────────────────────────────────── */
+
+.is-dark .sx__month-agenda-day {
+  border-color: hsl(216 34% 17% / 0.2) !important;
+}
+
+.is-dark .sx__month-agenda-day__header {
+  color: hsl(213 31% 60%) !important;
+  font-size: 12px !important;
+}
+
+.is-dark .sx__month-agenda-event__title {
+  font-size: 12px !important;
+}
+
+/* Week number column */
+.is-dark .sx__month-grid-week__week-number,
+.is-dark .sx__month-agenda-week__week-number {
+  color: hsl(213 31% 35%) !important;
+  font-size: 10px !important;
+}
+
+/* "+N more" button */
+.is-dark .sx__month-grid-day__events-more {
+  font-size: 10px !important;
+  color: hsl(217.2 91.2% 59.8%) !important;
+  opacity: 0.8;
+}
+
+.is-dark .sx__month-grid-day__events-more:hover {
+  opacity: 1;
+}
